@@ -5,7 +5,7 @@ import sqlite3
 #Funktsioon, mis laadib andmed SQLite andmebaasist ja sisestab need Treeview tabelisse
 def load_data_from_db(tree):
     # Loo ühendus SQLite andmebaasiga
-    conn = sqlite3.connect('movies.db')
+    conn = sqlite3.connect('vbilokha.db')
     cursor = conn.cursor()
 
     # Tee päring andmebaasist andmete toomiseks
@@ -60,5 +60,6 @@ tree.column("description", width=200)
 
 # Lisa andmed tabelisse
 load_data_from_db(tree)
+
 
 root.mainloop()                
