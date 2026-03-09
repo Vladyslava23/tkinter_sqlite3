@@ -9,14 +9,12 @@ def insert_data():
         cursor = connection.cursor()
 
         cursor.execute("""
-            INSERT INTO users16 (first_name, last_name, email, phone, profile_picture)
-            VALUES (?, ?, ?, ?, ?)
+            INSERT INTO books (title, author, genre)
+            VALUES (?, ?, ?)
         """, (
-            entries["Eesnimi"].get(),
-            entries["Perenimi"].get(),
-            entries["Email"].get(),
-            entries["Telefon"].get(),
-            entries["Pilt"].get()
+            entries["Pealkiri"].get(),
+            entries["Autor"].get(),
+            entries["Žanr"].get()
         ))
 
         connection.commit()
@@ -26,35 +24,24 @@ def insert_data():
 
 
 def validate_data():
-    enimi = entries["Eesnimi"].get()
-    pnimi = entries["Perenimi"].get()
-    email = entries["Email"].get()
-    tel = entries["Telefon"].get()
-    pilt = entries["Pilt"].get()
+    pealkiri = entries["Pealkiri"].get()
+    autor = entries["Autor"].get()
+    zanr = entries["Žanr"].get()
 
-    if not enimi:
-        messagebox.showerror("Viga", "Eesnimi on kohustuslik!")
+    if not pealkiri:
+        messagebox.showerror("Viga", "Pealkiri on kohustuslik!")
         return False
-    if not pnimi:
-        messagebox.showerror("Viga", "Perenimi on kohustuslik!")
-        return False
-    if not email:
-        messagebox.showerror("Viga", "Email on kohustuslik!")
-        return False
-    if not tel:
-        messagebox.showerror("Viga", "Telefon on kohustuslik!")
-        return False
-    if not pilt:
-        messagebox.showerror("Viga", "Pilt on kohustuslik!")
+    if not autor:
+        messagebox.showerror("Viga", "Autor on kohustuslik!")
         return False
 
     return True
 
 
 root = tk.Tk()
-root.title("Kasutaja andmete sisestamine")
+root.title("Raamatu andmete sisestamine")
 
-labels = ["Eesnimi", "Perenimi", "Email", "Telefon", "Pilt"]
+labels = ["Pealkiri", "Autor", "Žanr"]
 entries = {}
 
 for i, label in enumerate(labels):
@@ -64,7 +51,7 @@ for i, label in enumerate(labels):
     entries[label] = entry
 
 
-submit_button = tk.Button(root, text="Sisesta kasutaja", command=insert_data)
+submit_button = tk.Button(root, text="Sisesta raamat", command=insert_data)
 submit_button.grid(row=len(labels), column=0, columnspan=2, pady=20)
 
 root.mainloop()
